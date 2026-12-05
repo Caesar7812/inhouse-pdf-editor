@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사내 PDF 편집기</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cmdbar">
+  <div class="brand">PDF 편집기 <span class="ver" id="ver">v2.9</span></div>
+  <div class="group">
+    <button data-cmd="open" title="열기 (Ctrl+O)">열기</button>
+    <button data-cmd="print" id="btnPrint" disabled title="인쇄 · 프린터 속성 (Ctrl+P)">인쇄</button>
+    <button data-cmd="batch" title="여러 PDF에 같은 작업을 한 번에 합니다">여러 파일</button>
+    <div class="split">
+      <button data-cmd="save-copy" class="primary" title="사본으로 저장 (Ctrl+S)">저장</button>
+      <button class="primary caret" data-menu="saveMenu" aria-label="저장 방법 고르기">▾</button>
+    </div>
+  </div>
+  <div class="sep"></div>
+  <div class="group">
+    <button data-cmd="undo" id="btnUndo" title="실행 취소 (Ctrl+Z)">실행 취소</button>
+    <button data-cmd="redo" id="btnRedo" title="다시 실행 (Ctrl+Y)">다시 실행</button>
+  </div>
+  <div class="sep"></div>
+  <div class="tools" role="radiogroup" aria-label="도구">
+    <button data-tool="select" role="radio">선택<kbd>V</kbd></button>
+    <button data-tool="erase" role="radio">지우기<kbd>E</kbd></button>
+    <button data-tool="text" role="radio">글자<kbd>T</kbd></button>
+    <button data-tool="image" role="radio">이미지<kbd>I</kbd></button>
+    <button data-tool="annot" role="radio">주석<kbd>A</kbd></button>
+  </div>
+  <div class="spacer"></div>
+  <div class="pager">
+    <button data-cmd="prev" aria-label="이전 페이지">‹</button>
+    <input id="pageInput" inputmode="numeric" aria-label="페이지 번호">
+    <span class="muted">/ <span id="pageCount">0</span></span>
+    <button data-cmd="next" aria-label="다음 페이지">›</button>
+  </div>
+  <div class="zoom">
+    <button data-cmd="zoom-out" aria-label="축소">−</button>
+    <button data-cmd="fit" id="zoomLabel" title="폭에 맞추기">100%</button>
+    <button data-cmd="zoom-in" aria-label="확대">+</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="thumbs" aria-label="페이지 목록">
+    <div class="thumbs-head"><span>페이지</span><span id="selInfo" class="muted"></span></div>
+    <ol id="thumbList" tabindex="0"></ol>
+    <div class="thumb-actions">
+      <button data-page="delete" title="선택한 페이지 삭제 (Delete)">삭제</button>
+      <button data-page="rotate-left">왼쪽 회전</button>
+      <button data-page="rotate-right">오른쪽 회전</button>
+      <button data-page="swap" title="두 페이지를 선택하면 자리를 바꿉니다">교환</button>
+      <button data-page="duplicate">복제</button>
+      <button data-page="blank">빈 페이지</button>
+      <button data-page="insert-pdf">PDF 끼워 넣기</button>
+      <button data-page="extract">따로 저장</button>
+    </div>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div class="drop">
+        <strong>PDF 파일을 여기로 끌어 놓으세요</strong>
+        <span>또는</span>
+        <button class="primary" data-cmd="open">파일 열기</button>
+        <small>원본은 그대로 두고, 저장하면 같은 폴더에 “_편집” 사본을 만듭니다.</small>
+      </div>
+    </div>
+    <div class="page" id="page" hidden>
+      <img id="pageImg" alt="" draggable="false">
+      <div class="overlay" id="overlay"></div>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<footer class="status"><span id="status">준비</span><span id="docInfo" class="muted"></span></footer>
+
+<div class="menu" id="saveMenu" hidden>
+  <button data-cmd="save-copy">사본으로 저장 <kbd>Ctrl+S</kbd><small>같은 폴더에 “_편집” 파일</small></button>
+  <button data-cmd="save-as">다른 이름으로 저장 <kbd>Ctrl+Shift+S</kbd></button>
+  <button data-cmd="save-overwrite">원본에 덮어쓰기<small>원본은 자동으로 백업합니다</small></button>
+  <button data-cmd="save-password">암호 걸어 저장<small>열 때 암호를 묻는 사본을 만듭니다</small></button>
+</div>
+
+<div class="busy" id="busy" hidden><div class="busy-card"><div class="bar"></div><span id="busyText">처리 중</span></div></div>
+<div class="modal" id="modal" hidden><div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="대화창"></div></div>
+<input type="file" id="fileImage" accept="image/png,image/jpeg,image/bmp,image/gif,image/webp" hidden>
+<input type="file" id="filePdf" accept=".pdf,application/pdf" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>
